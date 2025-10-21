@@ -1,0 +1,28 @@
+version: '3.11'
+
+services:
+  stt-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stt-server
+    ports:
+      - "8002:8000"
+    volumes:
+      # Cache for HuggingFace models (optional, speeds up restarts)
+      - huggingface-cache:/root/.cache/huggingface
+    environment:
+      - TRANSFORMERS_CACHE=/root/.cache/huggingface
+    restart: unless-stopped
+    # Uncomment the following lines if you have NVIDIA GPU support
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  huggingface-cache:
+
